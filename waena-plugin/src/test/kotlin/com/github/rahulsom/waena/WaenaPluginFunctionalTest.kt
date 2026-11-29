@@ -40,13 +40,8 @@ class WaenaPluginFunctionalTest {
             id("com.github.rahulsom.waena.published")
         }
         $waenaConfig
-        tasks.register("showconfig") {
-          doLast {
-            val ext = project.extensions.getByType(WaenaExtension::class.java)
-            println("{\"publishMode\":\"${'$'}{ext.publishMode.get()}\"}") 
-            println(ext.toJson())
-          }
-        }
+        val waenaExtension = extensions.getByType(WaenaExtension::class.java)
+        println("{\"publishMode\":\"${'$'}{waenaExtension.publishMode.get()}\"}")
         """
       return script
     }
@@ -106,27 +101,20 @@ class WaenaPluginFunctionalTest {
     git.commit().setMessage("Initial commit").call()
     git.remoteAdd().setName("origin").setUri(URIish("https://github.com/rahulsom/nothing.git")).call()
 
-    val taskTree = getTaskTree(task, projectDir, gradleVersion)
-    val showConfigResult = showConfig(projectDir, gradleVersion)
-
-    println(showConfigResult + "\n" + taskTree)
+    val output = baseRunner(projectDir, gradleVersion)
+      .withArguments(task, "taskTree")
+      .build()
+      .output
 
     containsTasks.forEach { t ->
-      softly.assertThat(taskTree).contains(t)
+      softly.assertThat(output).contains(t)
     }
     doesNotContainTasks.forEach { t ->
-      softly.assertThat(taskTree).doesNotContain(t)
+      softly.assertThat(output).doesNotContain(t)
     }
 
-    softly.assertThat(showConfigResult).contains("\"publishMode\":\"Central\"")
+    softly.assertThat(output).contains("\"publishMode\":\"Central\"")
     softly.assertAll()
-  }
-
-  private fun getTaskTree(task: String, projectDir: File, gradleVersion: String?): String? {
-    val runner = baseRunner(projectDir, gradleVersion)
-    runner.withArguments(task, "taskTree")
-    val result = runner.build().output
-    return result
   }
 
   private fun baseRunner(projectDir: File, gradleVersion: String?): GradleRunner {
@@ -135,13 +123,6 @@ class WaenaPluginFunctionalTest {
       runner.withGradleVersion(gradleVersion)
     }
     return runner
-  }
-
-  private fun showConfig(projectDir: File, gradleVersion: String?): String? {
-    val showConfigRunner = baseRunner(projectDir, gradleVersion)
-    showConfigRunner.withArguments("-P${WaenaRootPlugin.CONFIGURE_REMOTE_PUBLISHING_PROPERTY}=true", "showconfig")
-    val showConfigResult = showConfigRunner.build().output
-    return showConfigResult
   }
 
   private fun initGitRepo(projectDir: File): Git {
