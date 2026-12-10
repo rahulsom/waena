@@ -1,0 +1,152 @@
+= Waena User Guide
+:toc: left
+:docinfo: shared-head
+
+Waena is a set of Gradle plugins for publishing JVM artifacts to Maven Central and GitHub Packages.
+
+== Setup
+
+Use the Kotlin DSL examples below and replace `<VERSION>` with the version from the Gradle Plugin Portal.
+
+=== Waena Root
+
+image:https://img.shields.io/gradle-plugin-portal/v/com.github.rahulsom.waena.root?style=for-the-badge[Gradle Plugin Portal, link="https://plugins.gradle.org/plugin/com.github.rahulsom.waena.root"]
+
+Apply `com.github.rahulsom.waena.root` in the root project's `build.gradle.kts`.
+
+[source,kotlin]
+----
+import com.github.rahulsom.waena.WaenaExtension
+
+plugins {
+  id("com.github.rahulsom.waena.root") version "<VERSION>"
+}
+
+allprojects {
+  group = "com.example"
+}
+
+contacts {
+  validateEmails = true
+  addPerson("maintainer@example.com") {
+    moniker("Example Maintainer")
+    roles("owner")
+    github("https://github.com/example")
+  }
+}
+
+waena {
+  license.set(WaenaExtension.License.Apache2)
+  publishModes.set(setOf(WaenaExtension.PublishMode.Central, WaenaExtension.PublishMode.GitHub))
+}
+----
+
+The `waena` block is optional. The defaults are Apache 2.0 and Maven Central.
+The example enables GitHub Packages alongside Maven Central.
+
+=== Waena Published
+
+image:https://img.shields.io/gradle-plugin-portal/v/com.github.rahulsom.waena.published?style=for-the-badge[Gradle Plugin Portal, link="https://plugins.gradle.org/plugin/com.github.rahulsom.waena.published"]
+
+Apply `com.github.rahulsom.waena.published` in each project's `build.gradle.kts` that publishes artifacts.
+
+[source,kotlin]
+----
+plugins {
+  id("com.github.rahulsom.waena.published") version "<VERSION>"
+}
+
+description = "Example JVM library"
+----
+
+== Usage
+
+=== Environment Variables
+
+==== Maven Central
+
+Set these 4 environment variables for publishing to Maven Central:
+
+[source,shell]
+----
+export ORG_GRADLE_PROJECT_sonatypeUsername=???
+export ORG_GRADLE_PROJECT_sonatypePassword=???
+export ORG_GRADLE_PROJECT_signingKey=???
+export ORG_GRADLE_PROJECT_signingPassword=???
+----
+
+==== GitHub Packages
+
+Waena reads `GITHUB_ACTOR` and `GITHUB_TOKEN` for GitHub Packages credentials.
+GitHub Actions sets `GITHUB_ACTOR` automatically. Pass the token to the publishing step as shown below.
+For local publishing, set them explicitly:
+
+[source,shell]
+----
+export GITHUB_ACTOR=<your-github-username>
+export GITHUB_TOKEN=<a-personal-access-token-with-write:packages-scope>
+----
+
+Alternatively, you can set them as Gradle project properties:
+
+[source,shell]
+----
+export ORG_GRADLE_PROJECT_githubPackagesUsername=???
+export ORG_GRADLE_PROJECT_githubPackagesPassword=???
+----
+
+==== Publishing from GitHub Actions
+
+In your publishing job, grant `packages: write` and set `GITHUB_TOKEN` from the workflow secret in the Gradle step.
+
+[source,yaml]
+----
+jobs:
+  build:
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - name: Publish release
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: ./gradlew -Prelease.useLastTag=true build final
+----
+
+If the job runs in a reusable workflow, grant `packages: write` to the calling job as well.
+
+=== Remote Publishing Setup
+
+Waena does not configure remote Sonatype/JReleaser publishing in included/composite builds by default.
+For standalone builds, it configures JReleaser when no tasks are specified or when a publishing-related task is
+requested. That includes `snapshot`, `candidate`, `final`, and tasks containing `publish`, `release`, `sonatype`,
+or `jreleaser`.
+
+You can override this behavior with a project property:
+
+[source,shell]
+----
+# Force-enable remote publishing setup
+./gradlew -PwaenaConfigureRemotePublishing=true test
+
+# Force-disable remote publishing setup
+./gradlew -PwaenaConfigureRemotePublishing=false final
+----
+
+=== Publishing snapshots
+
+[source,shell]
+----
+./gradlew snapshot
+----
+
+Snapshots are published to Sonatype's snapshot repository when `Central` is in `publishModes`.
+GitHub Packages receives candidate and final releases when `GitHub` is enabled.
+
+=== Publishing releases
+
+[source,shell]
+----
+git tag v1.2.3 # Any semver compatible version prefixed by `v`
+./gradlew -Prelease.useLastTag=true build final --stacktrace
+----

@@ -11,4 +11,5 @@ develocity {
 
 rootProject.name = "waena"
 includeBuild("gradle/plugins")
+include("docs")
 include("waena-plugin")
