@@ -1,160 +1,52 @@
 = Waena
 
+image::images/waena.png[Waena logo,220]
+
 image:https://img.shields.io/github/commits-since/rahulsom/waena/latest?style=for-the-badge[GitHub commits since latest release, link="https://github.com/rahulsom/waena/releases/new"]
 
-Waena is a set of Gradle plugins for publishing JVM artifacts.
-It supports publishing to Maven Central and GitHub Packages.
+Waena is a set of Gradle plugins for publishing JVM artifacts to Maven Central and GitHub Packages.
 _Waena_ is Hawaiian for _central_.
 
-== Setup
+https://rahulsom.github.io/waena/[User guide] · link:docs/src/docs/asciidoc/index.adoc[Guide source]
 
-There are 2 plugins that make up this project.
+== Development Setup
 
-=== Waena Root
-
-image:https://img.shields.io/gradle-plugin-portal/v/com.github.rahulsom.waena.root?style=for-the-badge[Gradle Plugin Portal, link="https://plugins.gradle.org/plugin/com.github.rahulsom.waena.root"]
-
-This needs to be applied only to the root project.
-
-[source,kotlin]
-----
-plugins {
-  id("com.github.rahulsom.waena.root").version("<VERSION>")
-}
-
-allprojects {
-  group = "TODO"
-}
-
-contacts {
-    validateEmails = true
-    addPerson("todo@noreply.github.com") {
-        moniker("To Do")
-        roles("owner")
-        github("https://github.com/todo")
-    }
-}
-----
-
-=== Waena Published
-
-image:https://img.shields.io/gradle-plugin-portal/v/com.github.rahulsom.waena.published?style=for-the-badge[Gradle Plugin Portal, link="https://plugins.gradle.org/plugin/com.github.rahulsom.waena.published"]
-
-This needs to be applied to each module in the project that needs to be published.
-
-[source,kotlin]
-----
-plugins {
-  id("com.github.rahulsom.waena.published").version("<VERSION>")
-}
-
-description = "TODO"
-
-// Optional — customize license and publish targets
-waena {
-    license.set(WaenaExtension.License.Apache2)
-    // Publish to Maven Central only (default)
-    publishModes.set(setOf(WaenaExtension.PublishMode.Central))
-    // Or publish to both Maven Central and GitHub Packages
-    // publishModes.set(setOf(WaenaExtension.PublishMode.Central, WaenaExtension.PublishMode.GitHub))
-}
-----
-
-== Usage
-
-=== Environment Variables
-
-==== Maven Central
-
-Set these 4 environment variables for publishing to Maven Central:
+Use JDK 17 or newer and a Gradle version that supports your JDK. Run the build with the wrapper.
 
 [source,shell]
 ----
-export ORG_GRADLE_PROJECT_sonatypeUsername=???
-export ORG_GRADLE_PROJECT_sonatypePassword=???
-export ORG_GRADLE_PROJECT_signingKey=???
-export ORG_GRADLE_PROJECT_signingPassword=???
+./gradlew build
 ----
 
-==== GitHub Packages
+The build compiles and validates both plugins, runs unit and Gradle TestKit tests, and renders the user guide.
+Run `./gradlew :waena-plugin:test` to run the plugin tests on their own.
+Run `./gradlew :docs:build` to render the guide on its own and open `docs/build/docs/asciidoc/html/index.html`.
 
-GitHub Packages uses the `GITHUB_ACTOR` and `GITHUB_TOKEN` environment variables, which are
-automatically provided in GitHub Actions.
-For local publishing, set them explicitly:
+=== Continuous Integration
 
-[source,shell]
-----
-export GITHUB_ACTOR=<your-github-username>
-export GITHUB_TOKEN=<a-personal-access-token-with-write:packages-scope>
-----
+The link:.github/workflows/build.yml[Build workflow] checks the wrapper and the current stable Gradle release.
+Pull requests test JDK 17, 21, and 25 where supported. The workflow uses JDK 17 for pushes and release tags.
+After the build matrix passes on `main`, the workflow deploys the rendered guide to GitHub Pages.
+Set the repository's *Settings → Pages → Source* to *GitHub Actions* to enable workflow deployments.
 
-Alternatively, you can set them as Gradle project properties:
+=== Releasing Waena
 
-[source,shell]
-----
-export ORG_GRADLE_PROJECT_githubPackagesUsername=???
-export ORG_GRADLE_PROJECT_githubPackagesPassword=???
-----
-
-==== GitHub Actions permissions
-
-When publishing to GitHub Packages from a GitHub Actions workflow, the job needs `packages: write`:
-
-[source,yaml]
-----
-jobs:
-  build:
-    permissions:
-      packages: write
-----
-
-If you use a reusable workflow, the permission must be declared in that workflow's `jobs.<job>.permissions` block —
-permissions in the calling workflow do not grant additional permissions to the reusable workflow.
-
-=== Remote Publishing Setup
-
-Waena does not configure remote Sonatype/JReleaser publishing in included/composite builds by default.
-For standalone builds, it configures remote publishing only when a publishing-related task is requested
-(`snapshot`, `candidate`, `final`, tasks containing `publish`, `release`, `sonatype`, or `jreleaser`).
-This keeps regular `build`/`test` runs and composite builds from eagerly creating remote publishing repositories.
-
-You can override this behavior with a project property:
-
-[source,shell]
-----
-# Force-enable remote publishing setup
-./gradlew -PwaenaConfigureRemotePublishing=true test
-
-# Force-disable remote publishing setup
-./gradlew -PwaenaConfigureRemotePublishing=false final
-----
-
-=== Publishing snapshots
-
-[source,shell]
-----
-./gradlew snapshot
-----
-
-Snapshots are published to Sonatype snapshots when `Central` is in `publishModes`.
-GitHub Packages does not receive snapshots — only candidates and finals are published there.
-
-=== Publishing releases
-
-[source,shell]
-----
-git tag v1.2.3 # Any semver compatible version prefixed by `v`
-./gradlew -Prelease.useLastTag=true build final --stacktrace
-----
+The Build workflow publishes both plugins to the Gradle Plugin Portal when a stable SemVer tag such as
+`v1.2.3` is pushed. It uses the repository's `GRADLE_PUBLISH_KEY` and `GRADLE_PUBLISH_SECRET` Actions secrets.
 
 == Implementation Details
 
-Under the hood, this uses several other plugins and ties them all together such that you can release to maven central easily
+The `waena-plugin` subproject registers both plugin IDs.
+`WaenaRootPlugin` registers the root extension, sets up release tasks and contacts, and configures JReleaser.
+`WaenaPublishedPlugin` configures Maven publications, POM metadata, signing, and repositories for each published project.
+The included build in `gradle/plugins` generates the version metadata packaged with Waena.
 
-* link:https://plugins.gradle.org/plugin/nebula.release[nebula.release]
-* link:https://plugins.gradle.org/plugin/nebula.maven-publish[nebula.maven-publish]
-* link:https://plugins.gradle.org/plugin/nebula.contacts[nebula.contacts]
-* link:https://plugins.gradle.org/plugin/nebula.info[nebula.info]
-* link:https://plugins.gradle.org/plugin/io.github.gradle-nexus.publish-plugin[nexus-publish]
-* link:https://plugins.gradle.org/plugin/com.dorongold.task-tree[task-tree]
-* link:https://plugins.gradle.org/plugin/org.jreleaser[jreleaser]
+== Artwork
+
+Edit `images/waena.svg` and regenerate the PNG from the repository root.
+
+[source,shell]
+----
+npm exec --yes --package=@resvg/resvg-js-cli@2.6.2-beta.1 -- \
+  resvg-js --no-system-font images/waena.svg images/waena.png
+----

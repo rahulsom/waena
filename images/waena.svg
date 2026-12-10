@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 240 240" role="img" aria-labelledby="title description">
+  <title id="title">Waena</title>
+  <desc id="description">A coral volcanic crater with a teal spiral basin, patterned slopes, blue surf, and tropical flower and leaf accents.</desc>
+
+  <g transform="translate(-5 -11) scale(1.04)">
+    <g fill="#4b8062">
+      <path id="crater" fill="#c9564b" d="M22 156c18-13 28-32 38-52 8-15 8-28 19-40 13-14 43-17 72-9 31 8 53 25 56 43 0 20 5 41 13 57-16 16-49 27-88 29-45 2-87-9-110-28Z"/>
+      <path fill="#a34043" d="M22 156c25 15 68 25 110 23 36-2 68-10 88-24-16 16-49 27-88 29-45 2-87-9-110-28Z"/>
+      <path id="upper-chevron" d="m44 90 11-16 13-5-7 14-17 7Z"/>
+      <path d="m40 104 12-7 6-1-6 10-12 5Z"/>
+      <path fill="#d89b32" d="M82 51c9-9 22-12 35-10l-4-5c-11 0-23 4-31 15Zm40-11c10-1 22 2 30 8l-2-5c-8-5-20-7-28-6Z"/>
+
+      <g id="surf" fill="#287493">
+        <path d="M44 183c13 2 23 12 36 14 9 2 15-2 15-6 0-2-2-4-5-4 7-4 15 0 15 6 0 10-13 15-28 13-13-2-24-12-33-23Z"/>
+        <path d="M110 196c10 8 23 11 35 8 13-3 18-14 28-14 3 0 5 2 4 4-2 2-5 1-6 0-3 6 2 10 8 8 8-2 10-11 5-16-6-6-14-5-21-1-10 5-19 16-37 15Z"/>
+        <path fill="#48a4a9" d="M77 212c15 4 29 5 41-2 9 7 21 8 36 3-12 11-27 12-37 5-14 6-27 4-40-6Z"/>
+        <path d="m194 181 8-6 5 5-8 6Z"/>
+        <path fill="#48a4a9" d="M58 184c9 0 14 4 20 7-8 0-14-3-20-7Zm49 2c13 4 29 5 44 0-10 9-31 10-44 0ZM171 211l8-4 4-1-4 5Z"/>
+      </g>
+    </g>
+
+    <g fill="#ffe6be">
+      <path id="left-ridge" d="M75 90c4 7 7 13 15 19-11 7-17 18-24 30-7 11-15 18-27 20 10-7 16-16 20-28 5-14 9-29 16-41Z"/>
+      <path d="M98 116c4 2 8 4 13 6-12 7-18 14-24 24-5 9-12 18-25 22 8-9 11-18 17-29 4-9 11-18 19-23Z"/>
+      <path id="chevron-bands" fill="#ffd176" d="m105 129 8 4 8-8 4 2-12 12-10-5ZM99 140l9 5 8-8 4 2-12 12-11-6Zm-7 11 10 5 8-8 4 2-12 12-13-6Z"/>
+      <path id="right-spiral" fill="#ffc87c" d="M140 128c13 2 25 2 37-2 8-2 13-6 19-11 1 10-6 17-17 20-10 3-22 3-29 8-8 5-10 15-3 19 4 3 10 2 12-2 2-4-1-7-5-7 5-6 15-1 15 6 0 9-10 15-20 14-13-1-22-13-18-24 2-9 8-15 18-18Z"/>
+      <path d="M112 170c6-1 11 0 16 6l-20-1Z"/>
+      <path id="rim-incisions" d="M79 72c4-8 12-13 20-14-8 4-14 9-18 15Zm24-15c6-2 17-3 23-1-11 0-17 1-23 3Zm30 0c12 1 25 6 34 11-12-5-23-8-34-9Zm42 15c11 5 21 14 25 21-8-8-16-14-25-19Z"/>
+      <path d="M31 155c8-6 16-15 23-28-5 14-12 24-20 30Zm49 18c5-4 7-6 10-11l2 3c-3 4-8 7-12 8Zm97 0c9-4 16-8 23-14-5 8-13 13-23 14Z"/>
+      <path d="M113 163c3-7 10-10 14-7 4 3 2 7-2 8 1-2-1-4-3-3-2 0-4 2-5 4Z"/>
+      <circle cx="127" cy="145" r="1.6"/>
+      <circle cx="121" cy="150" r="1.3"/>
+    </g>
+
+    <g id="flank-strata" fill="none" stroke="#c9564b" stroke-width="1.5" stroke-linecap="round">
+      <path d="M70 108c2 3 6 5 10 6m-13 2c3 4 6 4 9 5m-12 3c2 2 4 3 7 4m-10 4 6 3m-9 4 4 2m-8 4 3 2"/>
+      <path d="M92 124c3 2 5 3 8 3m-13 3 7 3m-11 3 6 3m-9 4 5 2m-9 4 5 2m-9 4 4 1"/>
+      <path d="M188 125c-1 3-4 5-7 8m1-6c-1 3-4 6-7 8m-1-7c-1 4-4 7-7 9m-1-7c-1 4-3 7-7 10"/>
+    </g>
+
+    <g id="outer-terraces" fill="none" stroke="#ffe6be" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M173 162q3-15 11-15 5 0 6 7m-7 8q5-13 10-14 5 0 6 5m-7 9q5-10 10-10"/>
+      <path d="M180 144q4-8 10-8 3 0 4 6m-1-4q2-7 7-7l3 5"/>
+    </g>
+
+    <g id="crater-bowl" transform="translate(140 91) rotate(14)">
+      <path fill="#cde9cc" d="M-59 0C-60-16-36-28-1-28c33 0 58 11 60 26 2 15-22 27-55 28C-31 27-58 15-59 0Z"/>
+      <path id="inner-wall" fill="#4b8062" d="M-54-1c2-11 23-23 53-23 29 0 50 10 55 21-17-10-31-12-53-12-21 0-33 5-44 13-5 4-9 4-11 1Z"/>
+      <g fill="none" stroke="#1c7777" stroke-linecap="round" stroke-linejoin="round">
+        <path stroke="#cde9cc" stroke-width="1.8" d="M-42-13q6-3 11 2m-2-7q7-2 12 3m-1-6q7-1 11 3m0-4q7 0 11 4m2-4q8 0 11 5m1-4q7 1 10 5m2-3q7 1 10 6m2-3q5 1 8 6"/>
+        <path id="inner-terraces" stroke-width="2" d="M-51 5q5 1 8-3 5-7 11-7m-14 14q6 1 11-4 5-6 9-6m-14 14q6 1 11-5 5-6 9-6m-13 14q6 1 10-5l7-7"/>
+        <path id="basin-spiral" stroke-width="3.2" d="M-19 16C-10 20 3 22 17 20 36 18 48 11 47 4 45-4 31-10 13-10-2-10-14-5-14 3c0 8 13 12 27 11s25-7 22-12c-3-4-13-6-23-5C3-2-3 1-1 5c2 4 13 5 19 1"/>
+        <path stroke-width="1.7" d="M-21 21c8 2 18 3 27 3m43-12 5-5"/>
+      </g>
+      <circle cx="10" cy="4" r="1.8" fill="#1c7777"/>
+    </g>
+
+    <g id="shirt-print-accents" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round">
+      <g transform="translate(58 56) rotate(-13)">
+        <path fill="#ea979f" stroke="#943c55" d="M0-2c-5-4-6-11-1-12 4-1 7 4 5 9 4-5 10-5 12-1 1 4-5 8-10 8 6 1 8 6 5 9-4 3-9 0-11-5-2 6-8 8-11 5-3-4 1-8 6-10-6 1-11-2-10-6 2-5 9-3 15 3Z"/>
+        <path fill="none" stroke="#943c55" d="M0 2v-8m0 8 7-4M0 2l5 5M0 2l-5 5M0 2l-6-4"/>
+        <circle cy="2" r="2.5" fill="#ffd176" stroke="#943c55"/>
+      </g>
+      <g transform="translate(188 58) rotate(20)">
+        <path fill="#9eba69" stroke="#416950" d="M-5 9C-16 4-15-7-10-10l4 5 3-8C3-13 9-9 13-3L6-1l5 3C7 9 0 11-5 9Z"/>
+        <path fill="none" stroke="#416950" d="M-9 14C-5 5 0 1 6-5M-4 6-8 1m8 1 5 2"/>
+      </g>
+      <circle cx="36" cy="70" r="2.2" fill="#d89b32"/>
+      <circle cx="206" cy="72" r="2" fill="#ea979f"/>
+    </g>
+  </g>
+</svg>

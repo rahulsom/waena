@@ -1,4 +1,5 @@
 [versions]
+asciidoctor = "5.2.0"
 assertJ = "3.27.7"
 gradleInfo = "17.1.2"
 nebulaInfo = "11.4.1"
@@ -36,6 +37,7 @@ taskTree = { module = "com.dorongold.plugins:task-tree", version.ref = "taskTree
 junit = ["junitApi", "junitJupiter", "junitParams", "junitPlatformLauncher"]
 
 [plugins]
+asciidoctor = { id = "org.asciidoctor.jvm", version.ref = "asciidoctor" }
 gradlePublish = { id = "com.gradle.plugin-publish", version.ref = "gradlePublish" }
 nebulaRelease = { id = "nebula.release", version.ref = "nebulaRelease" }
 testLogger = { id = "com.adarshr.test-logger", version.ref = "testLogger" }
