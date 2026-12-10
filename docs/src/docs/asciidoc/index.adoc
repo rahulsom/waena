@@ -77,8 +77,8 @@ export ORG_GRADLE_PROJECT_signingPassword=???
 
 ==== GitHub Packages
 
-GitHub Packages uses the `GITHUB_ACTOR` and `GITHUB_TOKEN` environment variables, which are
-automatically provided in GitHub Actions.
+Waena reads `GITHUB_ACTOR` and `GITHUB_TOKEN` for GitHub Packages credentials.
+GitHub Actions sets `GITHUB_ACTOR` automatically. Pass the token to the publishing step as shown below.
 For local publishing, set them explicitly:
 
 [source,shell]
@@ -95,16 +95,22 @@ export ORG_GRADLE_PROJECT_githubPackagesUsername=???
 export ORG_GRADLE_PROJECT_githubPackagesPassword=???
 ----
 
-==== GitHub Actions permissions
+==== Publishing from GitHub Actions
 
-Give the GitHub Actions job that publishes to GitHub Packages the `packages: write` permission.
+In your publishing job, grant `packages: write` and set `GITHUB_TOKEN` from the workflow secret in the Gradle step.
 
 [source,yaml]
 ----
 jobs:
   build:
     permissions:
+      contents: read
       packages: write
+    steps:
+      - name: Publish release
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: ./gradlew -Prelease.useLastTag=true build final
 ----
 
 If the job runs in a reusable workflow, grant `packages: write` to the calling job as well.
