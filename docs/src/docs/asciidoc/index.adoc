@@ -1,8 +1,8 @@
-= Waena User Guide
+= Waena
 :toc: left
-:docinfo: shared-head
-
-Waena is a set of Gradle plugins for publishing JVM artifacts to Maven Central and GitHub Packages.
+:docinfo: shared-head,shared-header
+:notitle:
+:nofooter:
 
 == Setup
 
