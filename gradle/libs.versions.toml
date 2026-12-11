@@ -1,7 +1,7 @@
 [versions]
 asciidoctor = "5.2.0"
 assertJ = "3.27.7"
-gradleInfo = "17.1.2"
+gradleInfo = "17.1.3"
 nebulaInfo = "11.4.1"
 gradlePublish = "2.2.1"
 jgit = "7.+"
