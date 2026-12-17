@@ -1,5 +1,6 @@
 import com.adarshr.gradle.testlogger.theme.ThemeType
 import com.github.rahulsom.waena.CreateVersionFileTask
+import org.gradle.plugin.compatibility.compatibility
 
 plugins {
   `kotlin-dsl`
@@ -40,6 +41,12 @@ gradlePlugin {
     displayName = "Waena Plugin for Root Modules"
     description = "Configures the root project to publish to Maven Central."
     tags.set(mutableSetOf("publishing", "mavencentral"))
+    compatibility {
+      features {
+        // Creating jreleaserDeploy reads Nebula dependency reports, which reject Configuration Cache access.
+        configurationCache = false
+      }
+    }
   }
   val waenaPublished by plugins.creating {
     id = "com.github.rahulsom.waena.published"
@@ -47,6 +54,12 @@ gradlePlugin {
     displayName = "Waena Plugin for Published Modules"
     description = "Marks a module as one to be published to Maven Central."
     tags.set(mutableSetOf("publishing", "mavencentral"))
+    compatibility {
+      features {
+        // Publishing requires the Waena root plugin, whose remote publishing setup fails with Configuration Cache.
+        configurationCache = false
+      }
+    }
   }
   website.set("https://github.com/rahulsom/waena")
   vcsUrl.set("https://github.com/rahulsom/waena.git")
