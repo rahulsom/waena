@@ -1,0 +1,99 @@
+== Reference
+
+=== Waena Root
+
+image:https://img.shields.io/gradle-plugin-portal/v/com.github.rahulsom.waena.root?style=for-the-badge[Gradle Plugin Portal, link="{root-plugin-portal}"]
+
+`com.github.rahulsom.waena.root` applies only to the root project. It provides the `waena` extension, sets up release tasks and contacts, and controls JReleaser setup.
+
+=== Waena Published
+
+image:https://img.shields.io/gradle-plugin-portal/v/com.github.rahulsom.waena.published?style=for-the-badge[Gradle Plugin Portal, link="{published-plugin-portal}"]
+
+`com.github.rahulsom.waena.published` applies to each project that publishes artifacts and requires Waena Root. It configures Maven publishing, POM metadata, and signing. For Java projects it also adds sources and Javadoc JARs.
+
+=== Waena extension
+
+The `waena` block is optional and belongs to the root project. Import `com.github.rahulsom.waena.WaenaExtension` to select a license explicitly. This example selects the default.
+
+[source,kotlin]
+----
+include::../_samples/existing/build.gradle.kts[tag=license]
+----
+
+[cols="1,1,2",options="header"]
+|===
+| Setting | Default | Accepted values
+
+| `license`
+| `Apache2`
+| `Apache2`, `BSD3`, `BSD2`, `GPL2`, `GPL3`, `LGPL2`, `LGPL21`, `LGPL3`, `MIT`, `MPL2`, `CDDL1`, `EPL2` from `WaenaExtension.License`.
+
+| `publishModes`
+| Maven Central
+| A set containing `Central`, `GitHub`, or both from `WaenaExtension.PublishMode`. If the set is empty or unset, Waena uses the deprecated `publishMode` property, which defaults to `Central`.
+|===
+
+=== Environment variables
+
+==== Maven Central
+
+Set these Gradle project properties through environment variables for Maven Central publishing.
+
+[cols="2,1",options="header"]
+|===
+| Environment variable | Value
+
+| `ORG_GRADLE_PROJECT_sonatypeUsername`
+| Sonatype Portal token username
+
+| `ORG_GRADLE_PROJECT_sonatypePassword`
+| Sonatype Portal token password
+
+| `ORG_GRADLE_PROJECT_signingKey`
+| PGP signing key for the publication
+
+| `ORG_GRADLE_PROJECT_signingPassword`
+| Password for the signing key
+|===
+
+==== GitHub Packages
+
+For each credential, the Gradle project property takes precedence over the corresponding GitHub environment variable.
+
+[cols="1,1,2",options="header"]
+|===
+| Credential | GitHub environment variable | Gradle project property as an environment variable
+
+| Username
+| `GITHUB_ACTOR`
+| `ORG_GRADLE_PROJECT_githubPackagesUsername`
+
+| Token
+| `GITHUB_TOKEN`
+| `ORG_GRADLE_PROJECT_githubPackagesPassword`
+|===
+
+Outside GitHub Actions, use your GitHub username and a personal access token (classic) with the `write:packages` scope. See https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-apache-maven-registry[GitHub's authentication instructions].
+
+=== Publishing tasks and repositories
+
+[cols="1,2",options="header"]
+|===
+| Task | Result
+
+| `publishNebulaPublicationToLocalRepository`
+| Writes the publication to the root build's `build/repos/snapshots` or `build/repos/releases` with the default build directory. Waena chooses the repository based on whether the version ends in `SNAPSHOT` when the published plugin is applied.
+
+| `snapshot`
+| Publishes a snapshot to the local repository and to Sonatype's snapshot repository when `Central` is enabled.
+
+| `candidate`, `final`
+| Publish to the local release repository and to GitHub Packages when `GitHub` is enabled. When JReleaser is configured, these tasks also run its Maven Central deployment.
+|===
+
+=== JReleaser activation
+
+In a standalone build, Waena configures JReleaser when no tasks are specified or when a requested task is named `snapshot`, `candidate`, or `final`, or contains `publish`, `release`, `sonatype`, or `jreleaser`. Task-name matching is case-insensitive and uses the last segment of a task path.
+
+In an included build, JReleaser setup is off by default. The Gradle project property `waenaConfigureRemotePublishing` overrides these rules with `true` or `false`.

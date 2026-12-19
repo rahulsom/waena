@@ -1,0 +1,2 @@
+gradle wrapper
+./gradlew -PwaenaConfigureRemotePublishing=false publishNebulaPublicationToLocalRepository

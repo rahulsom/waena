@@ -1,0 +1,11 @@
+== Explanation
+
+=== Why Waena has two plugins
+
+A Gradle build can publish several libraries under one release. Waena Root holds shared settings such as the license and contacts and provides the release tasks. Waena Published configures the Maven publication for each artifact-producing project, so the same settings can cover several libraries while projects such as test fixtures can stay out of the release.
+
+=== How publications reach remote repositories
+
+Waena writes publications to a file-backed Maven repository under the root build directory. That repository gives you a place to inspect the artifacts and POMs locally. For candidate and final releases, it also serves as the staging repository that JReleaser uses to deploy the build's releases to Maven Central.
+
+The published plugin uses Gradle's Maven publishing support to upload snapshots directly to Sonatype and candidate or final artifacts directly to GitHub Packages when those destinations are enabled. These uploads and JReleaser deployment are configured separately. An included build skips JReleaser setup by default, which lets a build consume it without setting up a standalone Maven Central deployment.

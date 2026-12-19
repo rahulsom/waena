@@ -1,0 +1,9 @@
+permissions:
+  contents: read
+  packages: write
+steps:
+  # After checkout and Java setup
+  - name: Publish release
+    env:
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    run: ./gradlew -Prelease.useLastTag=true build final

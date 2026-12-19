@@ -1,0 +1,89 @@
+[[_usage]]
+== How-to guides
+
+[[_setup]]
+=== Configure an existing Gradle build
+
+In the root `build.gradle.kts`, apply the root plugin, declare the published plugin with `apply false`, and set the Maven group for the projects in your build. Use the same `<VERSION>` for both plugins from the {root-plugin-portal}[Gradle Plugin Portal].
+
+[source,kotlin]
+----
+include::../_samples/existing/build.gradle.kts[tag=root-setup]
+----
+
+In each subproject that publishes artifacts, apply the published plugin without a version. Gradle uses the version declared in the root build script. If the root project also publishes artifacts, call `apply(plugin = "com.github.rahulsom.waena.published")` after configuring `waena` in the root build script.
+
+[source,kotlin]
+----
+include::../_samples/existing/library/build.gradle.kts[]
+----
+
+To supply your own contact metadata, add a `contacts` block in the root build script.
+
+[source,kotlin]
+----
+include::../_samples/existing/build.gradle.kts[tag=contacts]
+----
+
+=== Enable GitHub Packages alongside Maven Central
+
+Set `publishModes` in the root build script. If the root project itself publishes artifacts, apply the published plugin after configuring `waena` so it reads your settings.
+
+[source,kotlin]
+----
+include::../_samples/github-packages/build.gradle.kts[]
+----
+
+Set <<_github_packages,GitHub Packages credentials>> before publishing a release. Waena uses the GitHub repository identified by the Git `origin` URL as the package destination.
+
+[[_publishing_snapshots]]
+=== Publish a snapshot to Maven Central
+
+With `Central` in <<_waena_extension,publishModes>>, provide the <<_maven_central,Maven Central credentials>>, then run from the root of the build.
+
+[source,shell]
+----
+include::../_samples/release/publish-snapshot.sh[]
+----
+
+Check Sonatype's snapshot repository for the published artifact.
+
+[[_publishing_releases]]
+=== Publish a tagged release
+
+Configure credentials for the destinations you use. For Maven Central, supply both the Sonatype credentials and the signing settings listed in <<_maven_central>>. For GitHub Packages, see <<_github_packages>>.
+
+Tag the commit you want to release with a SemVer tag prefixed by `v`, then build and publish that tag.
+
+[source,shell]
+----
+include::../_samples/release/publish-tag.sh[]
+----
+
+Check the configured registry for version `1.2.3`.
+
+[[_publishing_from_github_actions]]
+=== Publish to GitHub Packages from GitHub Actions
+
+<<_enable_github_packages_alongside_maven_central,Enable GitHub Packages>> in your build. Run the publishing job on a release tag and configure checkout with `fetch-depth: 0` so Gradle can use the tag. In the job that already checks out the repository and sets up Java, grant `packages: write` and pass the workflow token to Gradle.
+
+[source,yaml]
+----
+include::../_samples/release/github-actions.yml[]
+----
+
+GitHub Actions sets `GITHUB_ACTOR` automatically. If you use a reusable workflow, grant `packages: write` to the calling job as well. For a build that also publishes to Maven Central, pass its credentials and signing settings to the same Gradle step. See the https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-apache-maven-registry[GitHub Packages documentation] for token requirements.
+
+[[_remote_publishing_setup]]
+=== Override JReleaser setup
+
+Set `waenaConfigureRemotePublishing` to override the <<_jreleaser_activation,default activation rules>>.
+
+[source,shell]
+----
+include::../_samples/release/jreleaser-on.sh[]
+
+include::../_samples/release/jreleaser-off.sh[]
+----
+
+The second command can still publish to repositories configured by the published plugin, including GitHub Packages.

@@ -13,6 +13,7 @@ mockitoKotlin = "6.4.0"
 nebulaContacts = "8.2.0"
 nebulaPublish = "24.1.0"
 nebulaRelease = "20.2.0"
+snakeyamlEngine = "3.0.1"
 taskTree = "4.0.2"
 testLogger = "4.0.0"
 
@@ -31,6 +32,7 @@ mockitoKotlin = { module = "org.mockito.kotlin:mockito-kotlin", version.ref = "m
 nebulaContacts = { module = "com.netflix.nebula:gradle-contacts-plugin", version.ref = "nebulaContacts" }
 nebulaPublish = { module = "com.netflix.nebula:nebula-publishing-plugin", version.ref = "nebulaPublish" }
 nebulaRelease = { module = "com.netflix.nebula:nebula-release-plugin", version.ref = "nebulaRelease" }
+snakeyamlEngine = { module = "org.snakeyaml:snakeyaml-engine", version.ref = "snakeyamlEngine" }
 taskTree = { module = "com.dorongold.plugins:task-tree", version.ref = "taskTree" }
 
 [bundles]

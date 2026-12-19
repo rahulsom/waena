@@ -32,6 +32,7 @@ dependencies {
   testImplementation(libs.jgit)
   testImplementation(libs.mockitoCore)
   testImplementation(libs.mockitoKotlin)
+  testImplementation(libs.snakeyamlEngine)
 }
 
 gradlePlugin {
@@ -96,6 +97,12 @@ tasks.named("publishPlugins").configure {
 tasks.withType<Test> {
   useJUnitPlatform()
   maxParallelForks = (Runtime.getRuntime().availableProcessors() / 2).coerceAtLeast(1)
+}
+
+val docsSamples = layout.projectDirectory.dir("../docs/src/docs/asciidoc/_samples")
+tasks.test {
+  inputs.dir(docsSamples).withPathSensitivity(PathSensitivity.RELATIVE)
+  systemProperty("waena.docs.samples", docsSamples.asFile.absolutePath)
 }
 
 testlogger {
