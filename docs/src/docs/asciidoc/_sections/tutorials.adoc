@@ -1,0 +1,51 @@
+== Tutorials
+
+=== Publish your first library to a local repository
+
+You will publish a small Java library to a Maven repository inside the project's build directory and inspect its JAR and POM. You need a JDK, Git, and a compatible Gradle installation to generate a wrapper.
+
+. In a new directory, create `settings.gradle.kts` with the project name.
++
+[source,kotlin]
+----
+include::../_samples/quickstart/settings.gradle.kts[]
+----
+
+. Create `build.gradle.kts` with the following contents. Replace `<VERSION>` in both plugin declarations with the same Waena version from the {root-plugin-portal}[Gradle Plugin Portal].
++
+[source,kotlin]
+----
+include::../_samples/quickstart/build.gradle.kts[]
+----
++
+The root project is also the library in this exercise, so it applies both Waena plugins.
+
+. Create `src/main/java/com/example/Greeting.java`.
++
+[source,java]
+----
+include::../_samples/quickstart/src/main/java/com/example/Greeting.java[]
+----
+
+. Initialize Git and commit the example. The example `origin` gives Waena a repository URL to use in the POM.
++
+[source,shell]
+----
+include::../_samples/quickstart/initialize-git.sh[]
+----
+
+. Generate the wrapper and publish to Waena's local repository.
++
+[source,shell]
+----
+include::../_samples/quickstart/publish-local.sh[]
+----
++
+Waena uses Nebula Release to derive a development version from the Git repository. After Gradle reports `BUILD SUCCESSFUL`, find the JAR and POM under the directory named for that version.
++
+[source,shell]
+----
+include::../_samples/quickstart/list-artifacts.sh[]
+----
++
+Open the POM and look for the `com.example` group, the `waena-demo` artifact ID, the inferred version, and the Apache 2.0 license. The repository also contains the sources and Javadoc JARs.
